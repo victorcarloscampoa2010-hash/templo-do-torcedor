@@ -1,0 +1,47 @@
+<script>
+const ligas = {
+br: { nome: "Brasileirão", times: ["Flamengo","Corinthians","Palmeiras","São Paulo","Vasco","Santos","Grêmio","Internacional"] },
+pl: { nome: "Premier League", times: ["Manchester City","Liverpool","Arsenal","Chelsea","Manchester United","Tottenham"] },
+laliga: { nome: "La Liga", times: ["Real Madrid","Barcelona","Atlético de Madrid"] },
+seriea: { nome: "Serie A", times: ["Juventus","Milan","Inter de Milão","Roma"] }
+};
+
+function criarCard(time) {
+return `
+<div class="card-time p-4 rounded-xl text-center">
+<h3 class="font-bold mb-2">${time}</h3>
+
+<p class="gold-text font-bold mb-2">R$ 129,90</p>
+
+<input placeholder="Nome do jogador (opcional)" 
+class="mb-2 w-full text-black p-1 rounded"/>
+
+<select class="mb-3 text-black p-1 rounded w-full">
+<option>P</option>
+<option>M</option>
+<option>G</option>
+<option>GG</option>
+</select>
+
+<button onclick="comprar('${time}')" 
+class="gold-bg w-full py-2 rounded font-bold">
+Comprar no WhatsApp
+</button>
+</div>
+`;
+}
+
+function entrarLoja() {
+document.getElementById('landing').classList.add('hidden');
+document.getElementById('loja').classList.remove('hidden');
+abrirLiga('br');
+}
+
+function abrirLiga(liga) {
+const grid = document.getElementById('grid-produtos');
+const titulo = document.getElementById('titulo-liga');
+
+titulo.innerText = ligas[liga].nome;
+grid.innerHTML = "";
+
+ligas[liga].
